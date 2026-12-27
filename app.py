@@ -4,7 +4,9 @@ import os
 from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
+from fastapi.openapi.docs import get_swagger_ui_html
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 import numpy as np
 import onnxruntime as ort
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -17,7 +19,8 @@ session = ort.InferenceSession(str(MODEL_PATH), providers=["CPUExecutionProvider
 input_name = session.get_inputs()[0].name
 input_size = int(session.get_inputs()[0].shape[2])
 
-app = FastAPI(title="Детектирование и оценка размеров пустых участков полок")
+app = FastAPI(title="Детектирование и оценка размеров пустых участков полок", docs_url=None)
+app.mount("/swagger", StaticFiles(directory=APP_DIR / "templates" / "swagger"), name="swagger")
 
 
 def make_input(photo):
@@ -92,6 +95,16 @@ def run_model(photo, threshold):
 @app.get("/")
 def index():
     return FileResponse(APP_DIR / "templates" / "index.html")
+
+
+@app.get("/docs", include_in_schema=False)
+def docs():
+    return get_swagger_ui_html(
+        openapi_url="/openapi.json",
+        title=f"{app.title} — API",
+        swagger_js_url="/swagger/swagger-ui-bundle.js",
+        swagger_css_url="/swagger/swagger-ui.css",
+    )
 
 
 @app.post("/detect")
