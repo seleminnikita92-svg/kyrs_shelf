@@ -1,0 +1,10 @@
+{
+  "mAP50": 0.6974,
+  "precision": 0.6757,
+  "recall": 0.6725,
+  "sizes": {
+    "matched_objects": 213,
+    "mae_width_px": 9.25,
+    "mae_height_px": 9.0
+  }
+}

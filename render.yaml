@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: empty-shelf-detector
+    runtime: docker
+    plan: free
+    autoDeploy: true

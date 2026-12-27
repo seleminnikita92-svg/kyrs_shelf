@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+void_dataset.zip
+void_dataset_big.zip
+raw_dataset/
+raw_dataset_big/
+dataset/
+runs/
+sample_photos/
+sample_previews/
+test_preview.jpg
+weights/yolo26n.pt
+weights/best.pt
